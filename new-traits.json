@@ -1,0 +1,152 @@
+[
+  {
+    "id": "betrayal",
+    "label": "A déjà trahi",
+    "definition": "A sciemment trahi un allié, un groupe ou un engagement important dans son histoire canonique."
+  },
+  {
+    "id": "vastaya",
+    "label": "Est un Vastaya",
+    "definition": "Appartient explicitement au peuple vastaya de Runeterra; exclut les yordles et simples animaux."
+  },
+  {
+    "id": "has_killed",
+    "label": "A déjà tué",
+    "definition": "A causé volontairement la mort d'un être vivant ou mort-vivant, y compris monstres; exclut machines seules et mécaniques de jeu non narratives."
+  },
+  {
+    "id": "minor",
+    "label": "Est mineur",
+    "definition": "A moins de 18 ans dans la période de référence; âge réel, pas seulement apparence enfantine. Âge inconnu laissé indéterminé."
+  },
+  {
+    "id": "orphan",
+    "label": "A perdu ses deux parents",
+    "definition": "Ses deux parents biologiques sont morts dans son histoire; ne pas confondre abandon et décès."
+  },
+  {
+    "id": "redeemed",
+    "label": "Est passé du camp adverse aux héros",
+    "definition": "A réellement aidé les héros après avoir été leur adversaire; pas un simple désaccord."
+  },
+  {
+    "id": "died",
+    "label": "Meurt dans son histoire",
+    "definition": "Connaît une mort canonique dans la continuité retenue, même suivie d'une résurrection. Spoilers inclus."
+  },
+  {
+    "id": "nonhuman",
+    "label": "N'est pas humain",
+    "definition": "Espèce ou nature de référence non humaine, y compris hybrides, robots, esprits; humain avec pouvoirs ou prothèse reste humain."
+  },
+  {
+    "id": "animal_companion",
+    "label": "A un compagnon animal",
+    "definition": "Est accompagné de façon récurrente d'un animal nommé ou identifiable; un autre héros anthropomorphe égal ne suffit pas."
+  },
+  {
+    "id": "imprisoned",
+    "label": "A été emprisonné",
+    "definition": "A été captif, enfermé ou détenu contre son gré dans l'histoire; exclut simple combat ou poursuite."
+  },
+  {
+    "id": "space_traveler",
+    "label": "A voyagé dans l'espace",
+    "definition": "Voyage réellement au-delà de l'atmosphère dans la continuité; rêve, décor de jouet et cosmétique exclus."
+  },
+  {
+    "id": "scar",
+    "label": "Porte une cicatrice",
+    "definition": "Cicatrice durable explicitement connue, même cachée; maquillage et tatouage exclus."
+  },
+  {
+    "id": "parent",
+    "label": "Est parent",
+    "definition": "A au moins un enfant biologique ou adopté reconnu; mentor seul exclu."
+  },
+  {
+    "id": "ageless",
+    "label": "Ne vieillit pas normalement",
+    "definition": "Immortalité, longévité surnaturelle, esprit, robot ou créature ne vieillissant pas comme un humain; pas simple longévité d'espèce animale."
+  },
+  {
+    "id": "lost_limb",
+    "label": "A perdu un membre",
+    "definition": "A perdu durablement un bras, une main, une jambe ou un pied, même remplacé par prothèse; cicatrice et blessure seules exclues."
+  },
+  {
+    "id": "adopted",
+    "label": "A été adopté ou élevé par d'autres",
+    "definition": "Élevé pendant son enfance par des adultes autres que ses parents biologiques; simple formation par mentor exclue."
+  },
+  {
+    "id": "sibling",
+    "label": "A un frère ou une sœur",
+    "definition": "A un frère ou une sœur biologique ou adoptif identifié; frères d'armes exclus."
+  },
+  {
+    "id": "leader",
+    "label": "Dirige un groupe",
+    "definition": "Chef reconnu d'un groupe, d'un équipage, d'une organisation ou d'un peuple; simple protagoniste exclu."
+  },
+  {
+    "id": "wanted",
+    "label": "A été recherché par les autorités",
+    "definition": "A été officiellement recherché, poursuivi ou mis à prix par les autorités de son univers."
+  },
+  {
+    "id": "secret_identity",
+    "label": "Cache son identité",
+    "definition": "Utilise durablement une double identité ou une identité cachée; simple surnom public exclu."
+  },
+  {
+    "id": "scientist",
+    "label": "Est scientifique ou inventeur",
+    "definition": "Pratique la recherche scientifique ou conçoit des inventions importantes; utilisation d'objets seule exclue."
+  },
+  {
+    "id": "pilot",
+    "label": "Pilote un véhicule volant",
+    "definition": "Pilote réellement avion, hélicoptère ou vaisseau; passager, monture et vol personnel exclus."
+  },
+  {
+    "id": "telepathy",
+    "label": "Possède un pouvoir mental",
+    "definition": "Lit, transmet ou contrôle surnaturellement pensées, souvenirs ou émotions d'autrui; persuasion ordinaire exclue."
+  },
+  {
+    "id": "teleportation",
+    "label": "Peut se téléporter",
+    "definition": "Déplace instantanément son corps par pouvoir propre ou équipement de référence; rappel universel LoL et fast travel exclus."
+  },
+  {
+    "id": "resurrected",
+    "label": "Est revenu d'entre les morts",
+    "definition": "Est revenu après une mort réelle; réanimation mort-vivante et esprit conservé comptent, coma et fausse mort exclus."
+  },
+  {
+    "id": "cursed",
+    "label": "A subi une malédiction",
+    "definition": "Subit un sort durable maléfique ou une transformation surnaturelle imposée; simple malchance et blessure exclues."
+  },
+  {
+    "id": "teacher",
+    "label": "Est mentor ou professeur",
+    "definition": "Forme durablement un autre personnage identifié ou enseigne officiellement; conseil ponctuel exclu."
+  },
+  {
+    "id": "healer_training",
+    "label": "Soigne sans pouvoir",
+    "definition": "Exerce médecine ou premiers secours comme compétence reconnue; pouvoir magique seul exclu."
+  },
+  {
+    "id": "musical_singer",
+    "label": "Chante dans son histoire",
+    "definition": "Chante réellement dans une scène canonique ou comme activité connue; bande-son extérieure et interprète réel exclus."
+  },
+  {
+    "id": "revenge",
+    "label": "Cherche à se venger",
+    "definition": "La vengeance pour un tort personnel ou familial est un objectif explicite de son histoire."
+  }
+]

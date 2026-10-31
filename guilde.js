@@ -12,7 +12,7 @@ const lockedScreen=s=>s==='secret'||s==='turn'?'pass':s;
 function save(){try{const u=Object.assign({},ui,{screen:lockedScreen(ui.screen)});if(ui.screen==='secret')u.next='secret';if(ui.screen==='turn')u.next='turn';localStorage.setItem(KEY,JSON.stringify({v:2,setup,game:G,ui:u}))}catch(e){}}
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(!r||r.v!==2)return;
  const s=r.setup;if(s&&Array.isArray(s.names)&&s.names.length===4&&s.names.every(x=>typeof x==='string')&&[2,3,4].includes(s.count)&&Array.isArray(s.themes))setup={names:s.names.map(x=>x.slice(0,16)),count:s.count,themes:s.themes.filter(x=>E.themeOk(D,x))};
- if(r.game){if(!E.validate(D,r.game))return;G=r.game;const u=r.ui||{};const n=G.names.length;
+ if(r.game){const restored=E.migrate(D,r.game);if(!restored)return;G=restored;const u=r.ui||{};const n=G.names.length;
   const seat=Number.isInteger(u.seat)&&u.seat>=0&&u.seat<n?u.seat:G.turn;
   if(G.stage==='won')ui={screen:'end',seat:0,next:'turn'};
   else if(u.screen==='result'&&G.last)ui={screen:'result',seat:0,next:'turn'};

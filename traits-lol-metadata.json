@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "scope": "LoL PC, personnages de base, continuité identity; Arcane et cosmétiques exclus.",
+  "methodology": {
+    "true": "Trait établi dans les sources de lore examinées.",
+    "false": "Trait explicitement inapplicable OU non établi dans les sources examinées. Ce choix opérationnel ne prouve pas une absence canonique.",
+    "null": "Aucun null dans cette matrice de jeu, conformément à la consigne révisée.",
+    "age": "Un âge inconnu ne devient pas adulte. minor=false signifie uniquement minorité non établie si la raison le précise.",
+    "definitionOverride": "La consigne révisée remplace la règle âge inconnu laissé indéterminé de new-traits.json pour cette matrice uniquement."
+  },
+  "counts": {
+    "characters": 45,
+    "traits": 30,
+    "cells": 1350,
+    "previousNulls": 161,
+    "currentNulls": 0,
+    "true": 175,
+    "false": 1175
+  },
+  "unresolvedConvertedToOperationalFalse": [
+    {
+      "character": "lol-jinx",
+      "trait": "has_killed",
+      "previousReason": "Attentats établis, mais décès volontaire précis non documenté dans la biographie PC."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "minor",
+      "previousReason": "Âge PC non établi ici; ne pas reprendre celui d’Arcane."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "sibling",
+      "previousReason": "Lien familial PC non explicité dans cette biographie; ne pas importer Arcane."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "scientist",
+      "previousReason": "Ses armes sont établies; leur invention personnelle n’est pas clairement attribuée dans la biographie."
+    },
+    {
+      "character": "lol-jinx",
+      "trait": "revenge",
+      "previousReason": "Son obsession pour Vi est établie, sa motivation précise demeure mystérieuse."
+    },
+    {
+      "character": "lol-ahri",
+      "trait": "minor",
+      "previousReason": "Âge exact non fixé par la biographie."
+    },
+    {
+      "character": "lol-ahri",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-ahri",
+      "trait": "animal_companion",
+      "previousReason": "Meute durant son enfance, pas de compagnon animal récurrent de référence établi."
+    },
+    {
+      "character": "lol-ahri",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-ahri",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-yasuo",
+      "trait": "orphan",
+      "previousReason": "Le sort de ses deux parents n’est pas établi."
+    },
+    {
+      "character": "lol-yasuo",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-yasuo",
+      "trait": "revenge",
+      "previousReason": "Cherche le véritable meurtrier de Souma; vengeance personnelle plutôt que quête de vérité non certaine."
+    },
+    {
+      "character": "lol-vi",
+      "trait": "has_killed",
+      "previousReason": "Combats violents établis; mort volontaire précise non vérifiée."
+    },
+    {
+      "character": "lol-vi",
+      "trait": "orphan",
+      "previousReason": "Mort des parents seulement supposée par les habitants, non confirmée."
+    },
+    {
+      "character": "lol-vi",
+      "trait": "imprisoned",
+      "previousReason": "La détention d’Arcane n’est pas une preuve pour cette continuité PC."
+    },
+    {
+      "character": "lol-vi",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-vi",
+      "trait": "sibling",
+      "previousReason": "La biographie PC ne précise pas sa famille; Arcane exclu."
+    },
+    {
+      "character": "lol-warwick",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-warwick",
+      "trait": "parent",
+      "previousReason": "Les souvenirs fragmentaires PC ne suffisent pas à identifier des enfants; Arcane exclu."
+    },
+    {
+      "character": "lol-warwick",
+      "trait": "ageless",
+      "previousReason": "Effets des expériences sur le vieillissement non établis."
+    },
+    {
+      "character": "lol-warwick",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-soraka",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-soraka",
+      "trait": "healer_training",
+      "previousReason": "Guérisseuse avérée, mais la biographie décrit surtout une magie céleste, pas une médecine non magique."
+    },
+    {
+      "character": "lol-missfortune",
+      "trait": "scar",
+      "previousReason": "Blessures par balles établies; cicatrices durables non précisées dans la biographie."
+    },
+    {
+      "character": "lol-missfortune",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-missfortune",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-braum",
+      "trait": "has_killed",
+      "previousReason": "Les exploits protecteurs de Braum ne prouvent pas un homicide volontaire."
+    },
+    {
+      "character": "lol-braum",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-braum",
+      "trait": "animal_companion",
+      "previousReason": "Affinité pour les poros connue, mais pas de compagnon récurrent identifié dans la biographie."
+    },
+    {
+      "character": "lol-braum",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-braum",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-ekko",
+      "trait": "has_killed",
+      "previousReason": "Combat narratif établi, mais meurtre volontaire non vérifié."
+    },
+    {
+      "character": "lol-ekko",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-ekko",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-morgana",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-aurelionsol",
+      "trait": "has_killed",
+      "previousReason": "Destructions cosmiques établies; victimes vivantes précisément vérifiées insuffisantes."
+    },
+    {
+      "character": "lol-aurelionsol",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-seraphine",
+      "trait": "minor",
+      "previousReason": "Âge de référence non daté explicitement par la biographie."
+    },
+    {
+      "character": "lol-seraphine",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-seraphine",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-zed",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-zed",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-zed",
+      "trait": "sibling",
+      "previousReason": "Shen est décrit comme un frère de cœur, pas un frère légalement adopté."
+    },
+    {
+      "character": "lol-zed",
+      "trait": "secret_identity",
+      "previousReason": "Nom d’usage Zed établi; double identité durable pas suffisamment démontrée."
+    },
+    {
+      "character": "lol-akali",
+      "trait": "betrayal",
+      "previousReason": "Quitte ouvertement les Kinkou après désaccord; trahison délibérée au sens strict discutable."
+    },
+    {
+      "character": "lol-akali",
+      "trait": "minor",
+      "previousReason": "La biographie donne quatorze ans au début de sa formation, pas son âge actuel."
+    },
+    {
+      "character": "lol-akali",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-akali",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-jhin",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-jhin",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-jhin",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-annie",
+      "trait": "has_killed",
+      "previousReason": "Des morts sont causées par son déchaînement de pyromancie; volonté de tuer non explicitement établie."
+    },
+    {
+      "character": "lol-annie",
+      "trait": "orphan",
+      "previousReason": "Père mort; mère Amoline disparue mais mort non confirmée malgré le terme orpheline."
+    },
+    {
+      "character": "lol-annie",
+      "trait": "animal_companion",
+      "previousReason": "Tibbers est un ours en peluche animé surnaturellement, pas un animal ordinaire."
+    },
+    {
+      "character": "lol-annie",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-annie",
+      "trait": "sibling",
+      "previousReason": "Daisy est sa belle-sœur issue du remariage; adoption formelle non indiquée."
+    },
+    {
+      "character": "lol-masteryi",
+      "trait": "orphan",
+      "previousReason": "Village et école détruits; sort explicite des deux parents non confirmé."
+    },
+    {
+      "character": "lol-masteryi",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-masteryi",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-leona",
+      "trait": "has_killed",
+      "previousReason": "Guerrière établie; décès volontaire précis non vérifié."
+    },
+    {
+      "character": "lol-leona",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-leona",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-leona",
+      "trait": "ageless",
+      "previousReason": "Hôte d’un Aspect, mais absence de vieillissement personnel non explicitement démontrée ici."
+    },
+    {
+      "character": "lol-leona",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-nami",
+      "trait": "has_killed",
+      "previousReason": "Combat les créatures des profondeurs; morts volontaires non précisées."
+    },
+    {
+      "character": "lol-nami",
+      "trait": "minor",
+      "previousReason": "Âge exact de la jeune Tidecaller non précisé."
+    },
+    {
+      "character": "lol-nami",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-nami",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "has_killed",
+      "previousReason": "Aucun décès volontaire narratif suffisamment documenté."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "minor",
+      "previousReason": "Âge réel du chat magique non établi."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "ageless",
+      "previousReason": "Chat magique de Bandle, mais vieillissement ou immortalité propre non établi."
+    },
+    {
+      "character": "lol-yuumi",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-shyvana",
+      "trait": "orphan",
+      "previousReason": "Mère Yvva tuée; origine du père biologique non établie."
+    },
+    {
+      "character": "lol-shyvana",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-shyvana",
+      "trait": "ageless",
+      "previousReason": "Longévité précise de cette hybride non documentée."
+    },
+    {
+      "character": "lol-shyvana",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-shyvana",
+      "trait": "revenge",
+      "previousReason": "Affronte Yvva pour survivre et protéger les autres; vengeance comme objectif distinct non certaine."
+    },
+    {
+      "character": "lol-thresh",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-thresh",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-thresh",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-senna",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-senna",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-senna",
+      "trait": "ageless",
+      "previousReason": "Existence spectrale durable, vieillissement exact non établi."
+    },
+    {
+      "character": "lol-senna",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-senna",
+      "trait": "revenge",
+      "previousReason": "Libérer les âmes est explicite; vengeance personnelle comme objectif distinct non certaine."
+    },
+    {
+      "character": "lol-viego",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-viego",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-viego",
+      "trait": "sibling",
+      "previousReason": "Succession au trône évoquant un aîné; détails à confirmer."
+    },
+    {
+      "character": "lol-viego",
+      "trait": "teleportation",
+      "previousReason": "Voyage dans la Brume à grande vitesse; instantanéité de déplacement corporel non prouvée."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "has_killed",
+      "previousReason": "Actions dangereuses évoquées, mais homicide volontaire précis non vérifié."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "minor",
+      "previousReason": "Âge exact PC non précisé; ne pas importer la chronologie Arcane."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "nonhuman",
+      "previousReason": "La biographie PC décrit un humain très augmenté; frontière avec être entièrement mécanique non tranchée."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "ageless",
+      "previousReason": "Augmentations importantes, mais immortalité ou vieillissement suspendu non établis."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-viktor",
+      "trait": "leader",
+      "previousReason": "Promoteur de l’Évolution glorieuse, commandement d’un groupe non explicitement établi."
+    },
+    {
+      "character": "lol-taliyah",
+      "trait": "has_killed",
+      "previousReason": "Affrontements avec les Noxiens, mais mort volontaire précise non vérifiée."
+    },
+    {
+      "character": "lol-taliyah",
+      "trait": "minor",
+      "previousReason": "Son âge varie selon la période; la référence PC actuelle ne fixe pas une date unique."
+    },
+    {
+      "character": "lol-taliyah",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-taliyah",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-riven",
+      "trait": "betrayal",
+      "previousReason": "Désertion après trahison subie; trahison consciente d’un allié au sens strict discutable."
+    },
+    {
+      "character": "lol-riven",
+      "trait": "scar",
+      "previousReason": "Blessures établies; cicatrice permanente précise non confirmée."
+    },
+    {
+      "character": "lol-riven",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-riven",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-fizz",
+      "trait": "has_killed",
+      "previousReason": "Récits de victimes et combats, mais acte volontaire narratif précis non vérifié."
+    },
+    {
+      "character": "lol-fizz",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-fizz",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-fizz",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "minor",
+      "previousReason": "Âge réel non donné."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "nonhuman",
+      "previousReason": "Changeforme issue d’un héritage ancien; distinction espèce non humaine versus humaine dotée de pouvoirs non tranchée."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "ageless",
+      "previousReason": "Héritage ancien, mais longévité personnelle non explicitement fixée."
+    },
+    {
+      "character": "lol-nidalee",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-ashe",
+      "trait": "orphan",
+      "previousReason": "Mère Grena morte; sort du père non établi."
+    },
+    {
+      "character": "lol-ashe",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-ashe",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-qiyana",
+      "trait": "minor",
+      "previousReason": "Jeune princesse, âge exact non donné dans cette biographie."
+    },
+    {
+      "character": "lol-qiyana",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-qiyana",
+      "trait": "leader",
+      "previousReason": "Princesse ambitieuse, mais domination effective d’un groupe autonome non certaine."
+    },
+    {
+      "character": "lol-jarvaniv",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-jarvaniv",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-kennen",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-kennen",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-kennen",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-zeri",
+      "trait": "has_killed",
+      "previousReason": "Affronte les hommes des barons; mort volontaire précise non documentée."
+    },
+    {
+      "character": "lol-zeri",
+      "trait": "minor",
+      "previousReason": "Âge réel non établi par la biographie."
+    },
+    {
+      "character": "lol-zeri",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-zeri",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-brand",
+      "trait": "orphan",
+      "previousReason": "Mère morte, père parti dont le décès n’est pas confirmé."
+    },
+    {
+      "character": "lol-brand",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-brand",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-brand",
+      "trait": "resurrected",
+      "previousReason": "Une nouvelle entité naît de la destruction de Kegan; retour du même individu non certain."
+    },
+    {
+      "character": "lol-anivia",
+      "trait": "has_killed",
+      "previousReason": "Pouvoir destructeur certain; victime narrative volontaire précise non vérifiée."
+    },
+    {
+      "character": "lol-lissandra",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-lissandra",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-blitzcrank",
+      "trait": "has_killed",
+      "previousReason": "Interventions protectrices établies; morts volontaires non vérifiées."
+    },
+    {
+      "character": "lol-blitzcrank",
+      "trait": "minor",
+      "previousReason": "Date de création non fixée précisément par la biographie."
+    },
+    {
+      "character": "lol-blitzcrank",
+      "trait": "scientist",
+      "previousReason": "Améliorations de son propre corps présentées comme des rumeurs."
+    },
+    {
+      "character": "lol-sona",
+      "trait": "has_killed",
+      "previousReason": "Lames sonores létales possibles, mais homicide narratif précis non vérifié."
+    },
+    {
+      "character": "lol-sona",
+      "trait": "orphan",
+      "previousReason": "Enfant trouvée; mort des parents biologiques non attestée."
+    },
+    {
+      "character": "lol-sona",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-sona",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-kayle",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-elise",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-elise",
+      "trait": "animal_companion",
+      "previousReason": "Araignées associées à sa forme; caractère de compagnon identifiable non clairement fixé."
+    },
+    {
+      "character": "lol-elise",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-elise",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-elise",
+      "trait": "leader",
+      "previousReason": "Recrute des fidèles pour Vilemaw; commandement officiel d’un groupe distinct insuffisamment établi."
+    },
+    {
+      "character": "lol-gangplank",
+      "trait": "orphan",
+      "previousReason": "Le décès des deux parents biologiques n’est pas établi dans la continuité retenue."
+    },
+    {
+      "character": "lol-gangplank",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-gangplank",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    },
+    {
+      "character": "lol-orianna",
+      "trait": "died",
+      "previousReason": "Aucune mort biologique distincte clairement posée pendant les remplacements progressifs."
+    },
+    {
+      "character": "lol-orianna",
+      "trait": "parent",
+      "previousReason": "Aucun enfant biologique ou adopté confirmé dans les sources examinées; descendance non tranchée."
+    },
+    {
+      "character": "lol-orianna",
+      "trait": "sibling",
+      "previousReason": "Fratrie biologique ou adoptive non établie dans les sources examinées."
+    }
+  ],
+  "speciesReview": {
+    "Sett": {
+      "presentInMatrix": false,
+      "classification": "Hybride de mère vastaya et père humain; ne pas confondre avec simple animal.",
+      "sources": [
+        "https://universe.leagueoflegends.com/en_US/story/champion/sett",
+        "https://wiki.leagueoflegends.com/en-us/Universe:Sett"
+      ]
+    },
+    "Lillia": {
+      "presentInMatrix": false,
+      "classification": "Esprit faon féerique né du rêve de son arbre-mère; pas Vastaya.",
+      "sources": [
+        "https://universe.leagueoflegends.com/en_US/story/champion/lillia/",
+        "https://wiki.leagueoflegends.com/en-us/Universe:Fae_Fawn"
+      ]
+    },
+    "Yuumi": {
+      "presentInMatrix": true,
+      "classification": "Chat magique, pas Vastaya.",
+      "sources": [
+        "https://www.leagueoflegends.com/en-us/champions/yuumi"
+      ]
+    },
+    "Nami": {
+      "presentInMatrix": true,
+      "classification": "Vastaya Marai; valeur vraie maintenue malgré la contestation.",
+      "sources": [
+        "https://universe.leagueoflegends.com/en_US/champion/nami/",
+        "https://wiki.leagueoflegends.com/en-us/Universe:Marai"
+      ]
+    },
+    "Kayle": {
+      "presentInMatrix": true,
+      "classification": "Humaine altérée par magie céleste, pas Vastaya. nonhuman corrigé de vrai à faux selon la définition.",
+      "sources": [
+        "https://universe.leagueoflegends.com/en_US/story/champion/kayle/",
+        "https://wiki.leagueoflegends.com/en-us/Universe:Kayle",
+        "https://universe.leagueoflegends.com/en_US/story/champion/kayle"
+      ]
+    },
+    "Morgana": {
+      "presentInMatrix": true,
+      "classification": "Même cas que sa jumelle Kayle; nonhuman corrigé de vrai à faux.",
+      "sources": [
+        "https://universe.leagueoflegends.com/en_GB/story/champion/morgana/",
+        "https://wiki.leagueoflegends.com/en-us/Universe:Morgana",
+        "https://universe.leagueoflegends.com/en_US/story/champion/kayle"
+      ]
+    }
+  },
+  "otherCanonCorrections": [
+    {
+      "characters": [
+        "lol-kayle",
+        "lol-morgana"
+      ],
+      "trait": "nonhuman",
+      "from": true,
+      "to": false,
+      "reason": "Humaines dotées de magie céleste, exclues par la définition nonhuman."
+    }
+  ]
+}
