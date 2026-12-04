@@ -2,6 +2,7 @@
 (function(w){
 const P='M';
 const G=[
+ {id:'meowdoku',n:'Meowdoku',i:'M4 10V3l5 4h6l5-4v7a8 8 0 01-16 0zM8 12h1M15 12h1M10 16h4',m:{solo:'meowdoku.html'}},
  {id:'yakazu',n:'Yakazu',i:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',m:{solo:'yakazu.html'}},
  {id:'sudoku',n:'Sudoku',i:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',m:{solo:'sudoku.html'}},
  {id:'binairo',n:'Takuzu',i:'M4 4h6v6H4zM14 14h6v6h-6zM14 4h6M4 14v6',m:{solo:'binairo.html'}},
