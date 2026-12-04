@@ -1,3 +1,11 @@
 'use strict';
-importScripts('meowdoku-engine.js');
-self.onmessage=({data})=>{try{self.postMessage({puzzle:Meowdoku.generate(data.n)})}catch(error){self.postMessage({error:error.message})}};
+importScripts('meowdoku-engine.js','meowdoku-pool.js');
+self.onmessage=({data})=>{
+ try{
+  const seen=data.seen||[];let puzzle;
+  try{puzzle=Meowdoku.generate(data.n,Math.random,450);if(seen.includes(Meowdoku.fingerprint(puzzle.regions)))puzzle=null}catch{}
+  puzzle=puzzle||Meowdoku.fromPool(data.n,MeowdokuPool[data.n],seen);
+  if(!puzzle)throw Error('Aucune nouvelle grille disponible.');
+  self.postMessage({puzzle});
+ }catch(error){self.postMessage({error:error.message})}
+};
