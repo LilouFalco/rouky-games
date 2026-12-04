@@ -25,12 +25,13 @@ function fromPool(n,pool,seen=[]){
  const choices=shuffle(Array.from({length:pool.length*8},(_,i)=>i));
  for(const choice of choices){const source=pool[Math.floor(choice/8)],mode=choice%8,labels=shuffle(Array.from({length:n},(_,i)=>i)),regions=Array(n*n);
   for(let r=0;r<n;r++)for(let c=0;c<n;c++){let y=r,x=c;if(mode&1)[y,x]=[x,y];if(mode&2)y=n-1-y;if(mode&4)x=n-1-x;regions[r*n+c]=labels[source[y*n+x]]}
-  if(!seen.includes(fingerprint(regions)))return{n,regions,solution:solve(regions,n).solution};
+  if(!seen.includes(fingerprint(regions))){const rating=rate(regions,n);if(rating.hard)return{n,regions,solution:solve(regions,n).solution,rating}}
  }return null;
 }
-function hint(cells,regions,n){
+function hint(cells,regions,n,includeDirect=true){
  const index=Array.from({length:n*n},(_,i)=>i),cats=index.filter(i=>cells[i]===2);
  const free=index.filter(i=>cells[i]===0&&!cats.some(j=>Math.floor(i/n)===Math.floor(j/n)||i%n===j%n||regions[i]===regions[j]||(Math.abs(Math.floor(i/n)-Math.floor(j/n))<=1&&Math.abs(i%n-j%n)<=1)));
+ if(includeDirect)for(const cat of cats){const r=Math.floor(cat/n),c=cat%n,marks=index.filter(i=>cells[i]===0&&(Math.floor(i/n)===r||i%n===c||regions[i]===regions[cat]||(Math.abs(Math.floor(i/n)-r)<=1&&Math.abs(i%n-c)<=1)));if(marks.length)return{kind:'direct',text:'Ce chat occupe déjà sa ligne, sa colonne et sa couleur. Aucun autre chat ne peut s’y installer, ni toucher ce chat, même en diagonale. Tu peux barrer les cases en pointillés.',focus:[cat],marks}}
  const groups=[];for(let k=0;k<n;k++)for(const type of ['color','row','column']){const all=index.filter(i=>type==='color'?regions[i]===k:type==='row'?Math.floor(i/n)===k:i%n===k);if(all.some(i=>cells[i]===2))continue;groups.push({type,k,all,candidates:all.filter(i=>free.includes(i))})}
  if(groups.some(g=>!g.candidates.length))return{kind:'blocked',text:'Une ligne, une colonne ou une couleur n’a plus de case libre. Une croix est peut-être de trop. Annule ta dernière action pour vérifier.',focus:groups.find(g=>!g.candidates.length).all,marks:[]};
  const single=groups.find(g=>g.candidates.length===1);
@@ -46,5 +47,24 @@ function hint(cells,regions,n){
  }
  return{kind:'inspect',text:'Compare les couleurs qui n’ont que deux ou trois cases libres. Imagine un chat dans chacune, puis vérifie qu’il reste une place dans chaque ligne, colonne et couleur. Aucune croix immédiate n’est déduite ici.',focus:groups.sort((a,b)=>a.candidates.length-b.candidates.length)[0]?.all||[],marks:[]};
 }
-const api={generate,solve,conflicts,fingerprint,fromPool,hint};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Meowdoku=api;
+// Human-style steps only. Singles alone do not earn difficulty points.
+function rate(regions,n){
+ const sizes=Array(n).fill(0);regions.forEach(v=>sizes[v]++);const cells=Array(n*n).fill(0),steps={single:0,locked:0,blocking:0};let solved=false;
+ for(let k=0;k<n*n+n;k++){
+  if(cells.filter(v=>v===2).length===n){solved=true;break}
+  const h=hint(cells,regions,n,false);
+  if(h.kind==='single'){const i=h.focus.find(i=>{if(cells[i])return false;const test=cells.slice();test[i]=2;return conflicts(test,regions,n).size===0});if(i===undefined)break;cells[i]=2;steps.single++}
+  else if(h.marks.length){h.marks.forEach(i=>cells[i]=1);steps[h.kind]=(steps[h.kind]||0)+1}
+  else break;
+ }
+ const score=steps.locked+2*steps.blocking,minScore=n<=6?5:n===7?6:n===8?7:n===9?8:10;
+ return{...steps,score,solved,minRegion:Math.min(...sizes),hard:solved&&Math.min(...sizes)>=2&&score>=minScore};
+}
+function generateHard(n,random=Math.random,maxMs=450){
+ if(!Number.isInteger(n)||n<5||n>10)throw Error('Taille invalide');
+ const start=Date.now();
+ for(let k=0;k<100000&&Date.now()-start<maxMs;k++){const p=candidate(n,random),sizes=Array(n).fill(0);p.regions.forEach(v=>sizes[v]++);if(sizes.some(v=>v<2)||solve(p.regions,n).count!==1)continue;const rating=rate(p.regions,n);if(rating.hard)return{...p,rating}}
+ throw Error('Une grille plus corsée est en préparation.');
+}
+const api={generate,generateHard,rate,solve,conflicts,fingerprint,fromPool,hint};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Meowdoku=api;
 })(typeof self!=='undefined'?self:globalThis);

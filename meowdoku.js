@@ -9,8 +9,8 @@
  function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
  function save(){if(puzzle)write(KEY,{puzzle:{n:puzzle.n,regions:puzzle.regions},cells,history,lives,level,phase})}
  function status(text){$('status').textContent=text}
- function sizeFor(l){if(l<=3)return [5,5,6][l-1];if(l<=8)return [6,7,5,7,8][l-4];if(l<=14)return [7,8,6,8,9,7][l-9];return [8,9,6,10,7,9,10,5,8,10][(l-15)%10]}
- function heading(){if(!puzzle)return;$('level').textContent=level;$('difficulty').textContent=puzzle.n<=6?'FACILE':puzzle.n===7?'MOYEN':puzzle.n===8?'DIFFICILE':puzzle.n===9?'TRÈS DIFFICILE':'ULTRA DIFFICILE'}
+ function sizeFor(l){if(l===1)return 7;if(l===2||l===3)return 8;if(l===4)return 9;if(l===5)return 7;if(l===6)return 10;if(l>20&&l%23===0)return 5;if(l>12&&l%13===0)return 6;return [9,8,10,9,10,7,10,8,9,10][(l-7)%10]}
+ function heading(){if(!puzzle)return;$('level').textContent=level;$('difficulty').textContent=puzzle.n<=6?'PETIT MAIS CORSÉ':puzzle.n===7?'DIFFICILE':puzzle.n<=9?'TRÈS DIFFICILE':'ULTRA DIFFICILE'}
  function flushTap(){if(!tap)return;clearTimeout(tapTimer);const index=tap.i;tap=null;tapTimer=null;cycle(index)}
  function cancelTap(){clearTimeout(tapTimer);tapTimer=null;tap=null}
  function closeHint(){hint=null;$('hint-panel').hidden=true;document.querySelectorAll('.hint-focus,.hint-mark').forEach(e=>e.classList.remove('hint-focus','hint-mark'))}
@@ -18,7 +18,7 @@
  function draw(){
   if(!puzzle)return;const n=puzzle.n;let cats=0;
   [...$('board').children].forEach((b,i)=>{
-   const v=cells[i];cats+=v===2?1:0;b.classList.toggle('mark',v===1);b.classList.toggle('error',v===1&&puzzle.solution[Math.floor(i/n)]===i%n);
+   const v=cells[i];cats+=v===2?1:0;b.classList.toggle('mark',v===1);
    if(v===2&&!b.firstChild){const img=document.createElement('img');img.src='meowdoku-cat.svg';img.alt='';img.draggable=false;b.append(img)}else if(v!==2)b.replaceChildren();
    b.setAttribute('aria-label','Ligne '+(Math.floor(i/n)+1)+', colonne '+(i%n+1)+', couleur '+(puzzle.regions[i]+1)+', '+(v===2?'chat':v===1?'croix':'vide'));b.setAttribute('aria-pressed',String(v===2));
   });
@@ -35,11 +35,10 @@
  }
  function error(i){lives=Math.max(0,lives-1);const b=$('board').children[i];b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),500);status('Oups, cette case ne convient pas. '+lives+' cœur'+(lives>1?'s':'')+' restant'+(lives>1?'s':'')+'.');if(!lives){phase='lost';cancelTap();result(false)}}
  function isSolution(i){return puzzle.solution[Math.floor(i/puzzle.n)]===i%puzzle.n}
- function mark(i){if(phase!=='playing'||cells[i]!==0)return false;cells[i]=1;if(isSolution(i))error(i);return true}
+ function mark(i){if(phase!=='playing'||cells[i]!==0)return false;cells[i]=1;return true}
  function putCat(i){
   if(!isSolution(i)){error(i);return}
-  const n=puzzle.n,r=Math.floor(i/n),c=i%n;for(let j=0;j<n*n;j++){if(j===i||cells[j]===2)continue;const y=Math.floor(j/n),x=j%n;if(y===r||x===c||puzzle.regions[j]===puzzle.regions[i]||(Math.abs(y-r)<=1&&Math.abs(x-c)<=1))cells[j]=1}
-  cells[i]=2;status('Bien placé ! Les croix se remplissent autour.');
+  cells[i]=2;status('Bien placé ! À toi de tracer les croix.');
  }
  function cycle(i,cat=false){
   if(phase!=='playing')return;closeHint();snapshot();
@@ -102,7 +101,7 @@
  function restore(){
   const s=read(KEY,null);if(!s||!s.puzzle||!Number.isInteger(s.level)||s.level<1||s.level>999999||!Number.isInteger(s.lives)||s.lives<0||s.lives>3||!['playing','won','lost'].includes(s.phase))return false;
   const {n,regions}=s.puzzle;if(!Number.isInteger(n)||n<5||n>10||!Array.isArray(regions)||regions.length!==n*n||!regions.every(v=>Number.isInteger(v)&&v>=0&&v<n)||!Array.isArray(s.cells)||s.cells.length!==n*n||!s.cells.every(v=>[0,1,2].includes(v)))return false;
-  const solved=E.solve(regions,n);if(solved.count!==1)return false;if(s.cells.some((v,i)=>v===2&&solved.solution[Math.floor(i/n)]!==i%n))return false;
+  const solved=E.solve(regions,n);if(solved.count!==1||!E.rate(regions,n).hard)return false;if(s.cells.some((v,i)=>v===2&&solved.solution[Math.floor(i/n)]!==i%n))return false;
   puzzle={n,regions,solution:solved.solution};cells=s.cells;level=s.level;lives=s.lives;phase=s.phase;
   if(phase==='won'&&cells.filter(v=>v===2).length!==n)return false;if(phase==='lost'&&lives!==0)return false;if(phase==='playing'&&!lives)return false;
   history=Array.isArray(s.history)?s.history.filter(a=>Array.isArray(a)&&a.length===n*n&&a.every(v=>[0,1,2].includes(v))).slice(-100):[];
